@@ -36,6 +36,7 @@ services:
       - pnpm_store:/home/vscode/.local/share/pnpm/store:rw
       # Expo / EAS login
       - expo_state:/home/vscode/.expo:rw
+      - ruflo_data:/home/vscode/.ruflo-project:rw
       # Claude Code state
       - claude_code:/home/vscode/.claude:rw
       # USB devices straight into the container (Linux hosts only, requires
@@ -49,6 +50,7 @@ networks:
     driver: bridge
 
 volumes:
+  ruflo_data: null
   android_sdk: null
   gradle_cache: null
   android_user: null

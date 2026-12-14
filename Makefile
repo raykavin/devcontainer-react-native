@@ -26,6 +26,8 @@ endef
 
 .PHONY: help
 help:
+	@echo "  ruflo-setup        Install or verify the selected Ruflo profile"
+	@echo "  ruflo-status       Check the profile and native storage"
 	@echo "Development ($(APP_FRAMEWORK), $(PKG_MANAGER))"
 	@echo "  start              Start Metro / Expo dev server (:8081)"
 	@echo "  start-clear        Start the dev server with an empty bundler cache"
@@ -206,3 +208,10 @@ eas-build-ios:
 .PHONY: eas-build-local
 eas-build-local:
 	@cd $(MOBILE_DIR) && eas build --platform android --profile $(EAS_PROFILE) --local
+
+.PHONY: ruflo-setup ruflo-status
+ruflo-setup:
+	@sh .devcontainer/ruflo.sh setup
+
+ruflo-status:
+	@sh .devcontainer/ruflo.sh status

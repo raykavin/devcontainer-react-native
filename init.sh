@@ -119,6 +119,11 @@ else
   ADB_SERVER_SOCKET="tcp:localhost:5037"
 fi
 
+echo "Optional Ruflo: minimal (memory), balanced (+ routing, 4 agents), advanced (8 agents)."
+echo "Choose balanced if you need orchestration. Off skips installation."
+RUFLO_PROFILE=$(ask_choice "Ruflo profile" "off minimal balanced advanced" "$(cat .devcontainer/ruflo.profile)")
+printf '%s\n' "$RUFLO_PROFILE" > .devcontainer/ruflo.profile
+
 # --- devcontainer.json --------------------------------------------------------
 echo ""
 echo "> Updating $DEVCONTAINER_JSON"
@@ -156,6 +161,7 @@ fi
 
 echo ""
 echo "> Done. Summary:"
+echo "    Ruflo:        $RUFLO_PROFILE"
 echo "    Project:      $PROJECT_NAME ($APP_ID)"
 if [ "$APP_FRAMEWORK" = "expo" ]; then
   echo "    Framework:    Expo (template: $EXPO_TEMPLATE)"

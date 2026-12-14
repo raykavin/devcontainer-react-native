@@ -55,6 +55,10 @@ log "Linking fish configuration"
 mkdir -p "$HOME/.config/fish/conf.d"
 ln -sf "$WORKSPACE/.devcontainer/config.fish" "$HOME/.config/fish/conf.d/devcontainer.fish"
 
+# Independent of Claude and application packages. Failure stays non-blocking.
+sh "$WORKSPACE/.devcontainer/ruflo.sh" setup \
+  || info "Optional Ruflo setup failed. Retry with make ruflo-setup."
+
 # --- Android SDK ----------------------------------------------------------------
 # The SDK lives in the android_sdk volume: packages installed here (and the ones
 # Gradle downloads on demand, e.g. another NDK version) survive rebuilds.
